@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dom Veka — Современные дома в ЛО и СПб</title>
+  <meta name="description" content="Dom Veka — строительство современных домов в Ленинградской области и Санкт-Петербурге. Индивидуальные проекты, высокое качество, разумные цены." />
+  <meta name="keywords" content="строительство домов, Ленинградская область, СПб, современные дома, Dom Veka" />
+  <meta name="author" content="Dom Veka" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://ваш-сайт.github.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dom Veka — Современные дома в ЛО и СПб" />
+  <meta property="og:description" content="Индивидуальные проекты домов от 15 до 50 млн ₽. Качество, стиль, комфорт." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="house1.jpg" />
+  <meta property="og:url" content="https://ваш-сайт.github.io" />
+  <meta property="og:site_name" content="Dom Veka" />
+
+  <!-- JSON-LD: организация + сайт + FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"Dom Veka",
+    "url":"https://ваш-сайт.github.io/",
+    "logo":"https://ваш-сайт.github.io/logo.png",
+    "email":"info@domveka.ru",
+    "telephone":"+7-812-123-45-67",
+    "address":{
+      "@type":"PostalAddress",
+      "addressLocality":"Санкт-Петербург",
+      "addressRegion":"Ленинградская область",
+      "addressCountry":"RU"
+    },
+    "sameAs":[]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"Dom Veka",
+    "url":"https://ваш-сайт.github.io/",
+    "potentialAction":{
+      "@type":"SearchAction",
+      "target":"https://ваш-сайт.github.io/?q={search_term_string}",
+      "query-input":"required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {
+        "@type":"Question",
+        "name":"Сколько стоит построить дом площадью 250 м²?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"Стоимость зависит от типа (каркасный, кирпичный, монолитный), отделки и энергоэффективности. В среднем от 15 до 50 млн ₽."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"Работаете ли вы в СПб и Ленобласти?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"Да, мы строим дома в Санкт-Петербурге и Ленинградской области, соблюдаем сроки и гарантируем качество."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #000000;
+      --muted: #555555;
+      --card: #f6f6f6;
+      --border: #dddddd;
+      --accent: #000000;
+      --accent-contrast: #ffffff;
+      --shadow: rgba(0,0,0,0.15);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0e11;
+        --text: #f2f2f2;
+        --muted: #b2b2b2;
+        --card: #17171b;
+        --border: #2a2a33;
+        --accent: #d2d2d7;
+        --accent-contrast: #000000;
+        --shadow: rgba(0,0,0,0.35);
+      }
+    }
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --text: #000000;
+      --muted: #555555;
+      --card: #f6f6f6;
+      --border: #dddddd;
+      --accent: #000000;
+      --accent-contrast: #ffffff;
+      --shadow: rgba(0,0,0,0.15);
+    }
+    [data-theme="dark"] {
+      --bg: #0e0e11;
+      --text: #f2f2f2;
+      --muted: #b2b2b2;
+      --card: #17171b;
+      --border: #2a2a33;
+      --accent: #d2d2d7;
+      --accent-contrast: #000000;
+      --shadow: rgba(0,0,0,0.35);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    header {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+    header .theme-toggle {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      padding: 10px 12px;
+      border-radius: 24px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 2px 10px var(--shadow);
+    }
+    header img {
+      height: 60px;
+      margin-bottom: 10px;
+    }
+    nav {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 10px;
+      gap: 10px 18px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    nav ul li a:hover {
+      background: var(--card);
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    h2 {
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+    .subtle { color: var(--muted); }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .card-body .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+    .btn {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1em;
+      background: var(--bg);
+      color: var(--text);
+    }
+    label { font-weight: 600; }
+    input[type="submit"], .submit {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.05s ease;
+    }
+    input[type="submit"]:hover, .submit:hover {
+      transform: translateY(-1px);
+    }
+    #price, #mortgageResult { font-weight: bold; }
+
+    iframe {
+      border: none;
+      border-radius: 12px;
+      width: 100%;
+      height: 360px;
+    }
+    footer {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5em; }
+      nav ul { flex-direction: column; align-items: center; }
+      .card img { height: 180px; }
+    }
+
+    /* Compare table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .compare-table th, .compare-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      background: var(--bg);
+    }
+    .compare-table th {
+      background: var(--card);
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <a href="#about" class="subtle" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Перейти к содержимому</a>
+
+  <header>
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">🌗 Тема</button>
+    <img src="logo.png" alt="Dom Veka" />
+    <h1>Dom Veka</h1>
+    <p>Современные дома в Ленинградской области и Санкт-Петербурге</p>
+  </header>
+
+  <nav aria-label="Основная навигация">
+    <ul>
+      <li><a href="#about">О компании</a></li>
+      <li><a href="#gallery">Проекты</a></li>
+      <li><a href="#calculator">Калькулятор</a></li>
+      <li><a href="#mortgage">Ипотека</a></li>
+      <li><a href="#qa">Q&A по району</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#contact">Связь</a></li>
+      <li><a href="#map">Карта</a></li>
+    </ul>
+  </nav>
+
+  <section id="about" class="fade-in">
+    <h2>О компании</h2>
+    <p>Dom Veka — команда профессионалов, специализирующихся на строительстве домов стоимостью от 15 до 50 млн ₽. Мы создаём комфортные, энергоэффективные и стильные дома, учитывая индивидуальные пожелания каждого клиента. Работаем в ЛО и СПб, соблюдаем сроки и гарантируем качество.</p>
+    <p class="subtle">Верифицированные подрядчики • Фиксируем сроки • Прозрачная смета • Гарантия до 5 лет</p>
+  </section>
+
+  <section id="gallery" class="fade-in" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Галерея проектов</h2>
+    <div class="subtle" style="margin-bottom:12px;">Выберите до 2 проектов для сравнения</div>
+    <div class="gallery" id="projectsGrid">
+      <!-- Проект 1 -->
+      <article class="card" data-id="p1">
+        <img src="house1.jpg" alt="Проект «Скандинавия 250» — современный дом из кирпича" loading="lazy" />
+        <div class="card-body">
+          <h3 style="margin:0;">Скандинавия 250</h3>
+          <div class="meta">
+            <span>Кирпичный</span>
+            <span>250 м²</span>
+            <span>Класс A+</span>
+            <span>4 спальни</span>
+          </div>
+          <div class="subtle">От <strong data-price="p1">—</strong></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <label class="btn secondary" style="display:flex; align-items:center; gap:8px;">
+              <input type="checkbox" class="compareCheck" data-id="p1" /> Сравнить
+            </label>
+            <button class="btn" data-gen="p1">Сгенерировать описание</button>
+          </div>
+          <p class="subtle" id="desc-p1" style="margin:8px 0 0;"></p>
+        </div>
+      </article>
+
+      <!-- Проект 2 -->
+      <article class="card" data-id="p2">
+        <img src="house2.jpg" alt="Проект «Лофт 180» — современный каркасный дом" loading="lazy" />
+        <div class="card-body">
+          <h3 style="margin:0;">Лофт 180</h3>
+          <div class="meta">
+            <span>Каркасный</span>
+            <span>180 м²</span>
+            <span>Класс A</span>
+            <span>3 спальни</span>
+          </div>
+          <div class="subtle">От <strong data-price="p2">—</strong></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <label class="btn secondary" style="display:flex; align-items:center; gap:8px;">
+              <input type="checkbox" class="compareCheck" data-id="p2" /> Сравнить
+            </label>
+            <button class="btn" data-gen="p2">Сгенерировать описание</button>
+          </div>
+          <p class="subtle" id="desc-p2" style="margin:8px 0 0;"></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="compare" class="fade-in" hidden>
+    <h2>Сравнение проектов</h2>
+    <div id="compareHint" class="subtle" style="margin-bottom:12px;">Выберите два проекта для сравнения</div>
+    <div id="compareTableWrap"></div>
+  </section>
+
+  <section id="calculator" class="fade-in">
+    <h2>Калькулятор стоимости</h2>
+
+    <label for="area">Площадь дома (м²):</label>
+    <input type="number" id="area" placeholder="Например, 250" min="50" max="1000" step="10" oninput="calculatePrice()" />
+
+    <label for="type">Тип дома:</label>
+    <select id="type" onchange="calculatePrice()">
+      <option value="brick" data-price="150000">Кирпичный</option>
+      <option value="frame" data-price="120000">Каркасный</option>
+      <option value="mono" data-price="180000">Монолитный</option>
+    </select>
+
+    <label for="finish">Отделка:</label>
+    <select id="finish" onchange="calculatePrice()">
+      <option value="base" data-mult="1">Чистовая</option>
+      <option value="premium" data-mult="1.15">Премиум</option>
+      <option value="shell" data-mult="0.85">Без отделки</option>
+    </select>
+
+    <label for="energy">Энергоэффективность:</label>
+    <select id="energy" onchange="calculatePrice()">
+      <option value="A" data-mult="1.05">A / A+</option>
+      <option value="B" data-mult="1">B</option>
+      <option value="C" data-mult="0.95">C</option>
+    </select>
+
+    <p id="price">Стоимость: —</p>
+    <button class="btn" id="usePriceForMortgage" disabled>Передать стоимость в ипотечный калькулятор</button>
+    <p class="subtle">Расчёт ориентировочный и не является публичной офертой.</p>
+  </section>
+
+  <section id="mortgage" class="fade-in">
+    <h2>Ипотечный калькулятор</h2>
+    <label for="homePrice">Стоимость дома (₽):</label>
+    <input type="number" id="homePrice" placeholder="Например, 25000000" min="1000000" step="50000" />
+
+    <label for="downPayment">Первоначальный взнос (₽):</label>
+    <input type="number" id="downPayment" placeholder="Например, 5000000" min="0" step="50000" />
+
+    <label for="rate">Ставка, % годовых:</label>
+    <input type="number" id="rate" placeholder="Например, 15" min="1" max="30" step="0.1" />
+
+    <label for="years">Срок, лет:</label>
+    <input type="number" id="years" placeholder="Например, 20" min="1" max="40" step="1" />
+
+    <button class="btn" id="calcMortgage">Рассчитать платёж</button>
+    <p id="mortgageResult">—</p>
+    <p class="subtle">Совет: комфортная нагрузка — не более 30–40% от дохода семьи.</p>
+  </section>
+
+  <section id="qa" class="fade-in">
+    <h2>Q&A по району</h2>
+    <label for="district">Введите район/город:</label>
+    <input type="text" id="district" placeholder="Например, Гатчина или Приморский" />
+    <button class="btn" id="askDistrict">Показать информацию</button>
+    <div id="districtInfo" style="margin-top:12px;"></div>
+  </section>
+
+  <section id="reviews" class="fade-in">
+    <h2>Отзывы клиентов</h2>
+    <div style="display:grid; gap: 20px;">
+      <div class="card">
+        <div class="card-body">
+          <p>🏡 «Дом получился именно таким, как мы мечтали. Команда Dom Veka — настоящие профессионалы!»</p>
+          <p><strong>— Анна, Гатчина</strong></p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <p>🔨 «Строительство прошло быстро, качественно и без сюрпризов. Спасибо!»</p>
+          <p><strong>— Дмитрий, Всеволожск</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="fade-in">
+    <h2>Связаться через Telegram</h2>
+    <form id="tgForm" aria-label="Форма связи">
+      <input type="text" name="honeypot" aria-hidden="true" tabindex="-1" style="display:none" autocomplete="off" />
+      <label for="tgName">Ваше имя</label>
+      <input type="text" id="tgName" placeholder="Иван" required />
+      <label for="tgEmail">Email</label>
+      <input type="email" id="tgEmail" placeholder="name@example.com" required />
+      <label for="tgMessage">Сообщение</label>
+      <textarea id="tgMessage" placeholder="Расскажите, какой дом вы планируете" required></textarea>
+      <label for="tgTime">Удобное время для звонка</label>
+      <input type="text" id="tgTime" placeholder="Например, завтра с 12:00 до 16:00" />
+      <input type="submit" value="Отправить в Telegram" class="submit" />
+    </form>
+    <p id="tgStatus" class="subtle"></p>
+  </section>
+
+  <section id="map" class="fade-in">
+    <h2>Мы на карте</h2>
+    <!-- Упростили встраивание: карта СПб (можно заменить на свой точный embed) -->
+    <iframe src="https://www.google.com/maps?q=Saint%20Petersburg&output=embed" loading="lazy" title="Карта — Санкт-Петербург"></iframe>
+  </section>
+
+  <footer>
+    &copy; <span id="year"></span> Dom Veka. Все права защищены. | info@domveka.ru | +7 (812) 123-45-67
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ========== НАСТРОЙКИ ==========
+    // Вставьте ваш токен бота и chat_id (например, ID группы с включенным ботовходом)
+    const TELEGRAM_BOT_TOKEN = ""; // "123456789:ABCDEF..."
+    const TELEGRAM_CHAT_ID = "";   // например, "-1001234567890" для канала/группы
+
+    // Демоданные проектов (соответствуют карточкам в галерее)
+    const PROJECTS = [
+      {
+        id: "p1",
+        name: "Скандинавия 250",
+        type: "Кирпичный",
+        area: 250,
+        energy: "A+",
+        bedrooms: 4,
+        baths: 3,
+        lot: 12, // соток
+        basePricePerM2: 150000,
+        image: "house1.jpg",
+        location: "Всеволожский район"
+      },
+      {
+        id: "p2",
+        name: "Лофт 180",
+        type: "Каркасный",
+        area: 180,
+        energy: "A",
+        bedrooms: 3,
+        baths: 2,
+        lot: 10,
+        basePricePerM2: 120000,
+        image: "house2.jpg",
+        location: "Гатчина"
+      }
+    ];
+
+    // ========== УТИЛИТЫ ==========
+    const fmt = new Intl.NumberFormat("ru-RU");
+    const fmtCurrency = (n) => n ? fmt.format(Math.round(n)) + " ₽" : "—";
+    const qs = (sel, el=document) => el.querySelector(sel);
+    const qsa = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    function toast(msg) {
+      const el = qs("#toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    // ========== ТЕМА ==========
+    (function initTheme() {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+      qs("#themeToggle").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+        toast(next === "dark" ? "Тёмная тема" : "Светлая тема");
+      });
+    })();
+
+    // ========== ГОД В ФУТЕРЕ ==========
+    qs("#year").textContent = new Date().getFullYear();
+
+    // ========== ЦЕНЫ В ГАЛЕРЕЕ ==========
+    function initProjectPrices() {
+      PROJECTS.forEach(p => {
+        const price = p.area * p.basePricePerM2;
+        const el = document.querySelector(`[data-price="${p.id}"]`);
+        if (el) el.textContent = fmtCurrency(price);
+      });
+    }
+    initProjectPrices();
+
+    // ========== ГЕНЕРАЦИЯ ОПИСАНИЯ ==========
+    function generateDescription(p) {
+      const style = p.type === "Кирпичный" ? "европейский минимализм" :
+                    p.type === "Каркасный" ? "сканди-лофт" : "монолитная классика";
+      const energy = p.energy === "A+" ? "максимально энергоэффективный, с низкими затратами на отопление" :
+                      p.energy === "A" ? "энергоэффективный и тёплый" : "с базовой энергоэффективностью";
+      const commute = p.location.includes("Примор") ? "15–25 минут до центра" : "30–50 минут до центра";
+      const lotText = p.lot ? `Участок ${p.lot} соток — хватит для сада и зоны барбекю.` : "";
+      const price = fmtCurrency(p.area * p.basePricePerM2);
+
+      return `«${p.name}» — ${style} ${p.area} м², ${p.bedrooms} спальни, ${p.baths} санузла. Дом ${energy}. ${lotText} Локация: ${p.location}, ${commute}. Бюджет от ${price}.`;
+    }
+    qsa('[data-gen]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = e.currentTarget.getAttribute('data-gen');
+        const p = PROJECTS.find(x => x.id === id);
+        const out = qs(`#desc-${id}`);
+        if (p && out) {
+          out.textContent = generateDescription(p);
+        }
+      });
+    });
+
+    // ========== СРАВНЕНИЕ ПРОЕКТОВ ==========
+    const compareSet = new Set();
+    qsa('.compareCheck').forEach(ch => {
+      ch.addEventListener('change', (e) => {
+        const id = e.target.getAttribute('data-id');
+        if (e.target.checked) {
+          if (compareSet.size >= 2) {
+            e.target.checked = false;
+            return toast("Можно сравнить только два проекта");
+          }
+          compareSet.add(id);
+        } else {
+          compareSet.delete(id);
+        }
+        renderCompare();
+      });
+    });
+
+    function renderCompare() {
+      const wrap = qs('#compareTableWrap');
+      const section = qs('#compare');
+      if (compareSet.size === 0) {
+        section.hidden = true;
+        wrap.innerHTML = "";
+        return;
+      }
+      const items = PROJECTS.filter(p => compareSet.has(p.id));
+      section.hidden = false;
+
+      const headers = items.map(p => `<th>${p.name}</th>`).join("");
+      const row = (name, getter) => `
+        <tr>
+          <th scope="row">${name}</th>
+          ${items.map(getter).map(td => `<td>${td}</td>`).join("")}
+        </tr>`;
+      const html = `
+        <table class="compare-table" aria-label="Таблица сравнения проектов">
+          <thead>
+            <tr><th></th>${headers}</tr>
+          </thead>
+          <tbody>
+            ${row("Тип", p => p.type)}
+            ${row("Площадь", p => fmt.format(p.area) + " м²")}
+            ${row("Энергоэффективность", p => p.energy)}
+            ${row("Спальни", p => p.bedrooms)}
+            ${row("Санузлы", p => p.baths)}
+            ${row("Участок", p => p.lot ? fmt.format(p.lot) + " соток" : "—")}
+            ${row("Локация", p => p.location)}
+            ${row("Бюджет", p => fmtCurrency(p.area * p.basePricePerM2))}
+          </tbody>
+        </table>
+      `;
+      wrap.innerHTML = html;
+      qs('#compareHint').textContent = items.length < 2 ? "Выберите ещё один проект для сравнения" : "Сравнение готово";
+    }
+
+    // ========== КАЛЬКУЛЯТОР СТОИМОСТИ ==========
+    function getSelectedPricePerM2() {
+      const opt = qs('#type').selectedOptions[0];
+      return Number(opt.dataset.price || 0);
+    }
+    function getMultiplier(selId) {
+      const opt = qs('#' + selId).selectedOptions[0];
+      return Number(opt.dataset.mult || 1);
+    }
+    function calculatePrice() {
+      const area = Number(qs('#area').value || 0);
+      const pricePerM2 = getSelectedPricePerM2();
+      const finishMult = getMultiplier('finish');
+      const energyMult = getMultiplier('energy');
+      if (!area || !pricePerM2) {
+        qs('#price').textContent = "Стоимость: —";
+        qs('#usePriceForMortgage').disabled = true;
+        return;
+      }
+      const base = area * pricePerM2;
+      const total = base * finishMult * energyMult;
+      const min = total * 0.95;
+      const max = total * 1.1;
+      qs('#price').textContent = `Стоимость: ${fmtCurrency(min)} — ${fmtCurrency(max)}`;
+      qs('#usePriceForMortgage').disabled = false;
+      qs('#usePriceForMortgage').dataset.value = Math.round(total);
+    }
+    window.calculatePrice = calculatePrice;
+
+    qs('#usePriceForMortgage').addEventListener('click', (e) => {
+      const v = Number(e.currentTarget.dataset.value || 0);
+      if (v) {
+        qs('#homePrice').value = v;
+        qs('#downPayment').value = Math.round(v * 0.2);
+        qs('#rate').value = 15;
+        qs('#years').value = 20;
+        toast("Стоимость передана в ипотечный калькулятор");
+      }
+    });
+
+    // ========== ИПОТЕЧНЫЙ КАЛЬКУЛЯТОР ==========
+    function calcMortgagePayment(principal, annualRate, years) {
+      const months = years * 12;
+      const r = (annualRate / 100) / 12;
+      if (r === 0) return principal / months;
+      return principal * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    }
+    qs('#calcMortgage').addEventListener('click', () => {
+      const price = Number(qs('#homePrice').value || 0);
+      const down = Number(qs('#downPayment').value || 0);
+      const rate = Number(qs('#rate').value || 0);
+      const years = Number(qs('#years').value || 0);
+
+      if (price <= 0 || rate <= 0 || years <= 0 || down < 0 || down >= price) {
+        qs('#mortgageResult').textContent = "Проверьте исходные данные";
+        return;
+      }
+      const principal = price - down;
+      const pay = calcMortgagePayment(principal, rate, years);
+      const incomeNeeded = pay / 0.35; // условно 35% дохода
+      qs('#mortgageResult').innerHTML =
+        `Ежемесячный платёж: <strong>${fmtCurrency(pay)}</strong><br>` +
+        `Остаток по кредиту: ${fmtCurrency(principal)} • Требуемый доход: ~${fmtCurrency(incomeNeeded)}`;
+    });
+
+    // ========== Q&A ПО РАЙОНУ (локальные данные-заглушки) ==========
+    const DISTRICTS = {
+      "гатчина": {
+        commute: "40–60 минут до центра СПб",
+        schools: "6+ школ, 10+ детсадов",
+        transport: "Электрички и трасса А120",
+        noise: "Тихие кварталы, зелёные зоны",
+        note: "Популярно для семей, много таунхаусов"
+      },
+      "всеволожск": {
+        commute: "30–50 минут до центра",
+        schools: "10+ школ, спортивные секции",
+        transport: "КАД, Мурманское шоссе",
+        noise: "Средняя загруженность, близость лесов",
+        note: "Разнообразие участков, хорошая инфраструктура"
+      },
+      "приморский": {
+        commute: "20–35 минут до центра",
+        schools: "Сильные лицеи и секции",
+        transport: "Метро Беговая/Комендантский, ЗСД",
+        noise: "Выше среднегородского в час пик",
+        note: "Высокий спрос, ликвидность объектов"
+      },
+      "пушкин": {
+        commute: "35–55 минут до центра",
+        schools: "Исторические гимназии",
+        transport: "Пулковское ш., жд-станции",
+        noise: "Спокойно, много парков",
+        note: "Эстетика, историческая среда"
+      }
+    };
+    qs('#askDistrict').addEventListener('click', () => {
+      const val = (qs('#district').value || "").trim().toLowerCase();
+      if (!val) return (qs('#districtInfo').textContent = "Введите район или город");
+      let key = Object.keys(DISTRICTS).find(k => val.includes(k));
+      if (!key) {
+        qs('#districtInfo').innerHTML = "Пока нет данных. Напишите нам — подготовим аналитику под ваш запрос.";
+        return;
+      }
+      const d = DISTRICTS[key];
+      qs('#districtInfo').innerHTML =
+        `<div class="card"><div class="card-body">
+          <strong>Инфо по району:</strong><br>
+          Время в пути: ${d.commute}<br>
+          Школы/сады: ${d.schools}<br>
+          Транспорт: ${d.transport}<br>
+          Шум/экология: ${d.noise}<br>
+          Примечание: ${d.note}
+        </div></div>`;
+    });
+
+    // ========== TELEGRAM ОТПРАВКА ==========
+    qs('#tgForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const honey = e.target.querySelector('[name="honeypot"]').value;
+      if (honey) return; // антиспам
+      const name = qs('#tgName').value.trim();
+      const email = qs('#tgEmail').value.trim();
+      const msg = qs('#tgMessage').value.trim();
+      const time = qs('#tgTime').value.trim();
+      const status = qs('#tgStatus');
+
+      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+        status.textContent = "Укажите TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID в коде.";
+        return;
+      }
+      if (!name || !email || !msg) {
+        status.textContent = "Заполните обязательные поля.";
+        return;
+      }
+      const text =
+        `🧱 Dom Veka — новая заявка\n` +
+        `Имя: ${name}\nEmail: ${email}\nВремя: ${time || "не указано"}\nСообщение: ${msg}`;
+
+      try {
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text })
+        });
+        if (!resp.ok) throw new Error("TG error");
+        status.textContent = "Заявка отправлена. Мы свяжемся с вами в ближайшее время!";
+        e.target.reset();
+        toast("Отправлено в Telegram");
+      } catch (err) {
+        status.textContent = "Не удалось отправить. Проверьте интернет или настройки Telegram.";
+      }
+    });
+
+    // ========== АНИМАЦИЯ ВХОДА ПО СКРОЛЛУ ==========
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(ent => {
+        if (ent.isIntersecting) ent.target.classList.add('anim-shown');
+      });
+    }, { threshold: 0.12 });
+    qsa('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+```
